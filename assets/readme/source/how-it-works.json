@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "herdr-next-to-current data flow",
+    "locale": "en",
+    "output": ".archify/how-it-works/how-it-works.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/vimkim/herdr-next-to-current",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "5cc401003973a1e602e92802c1c8295110b57fbe"
+    }
+  },
+  "stages": [
+    { "label": "Input" },
+    { "label": "Capture" },
+    { "label": "Create or pick" },
+    { "label": "Place" },
+    { "label": "Finish" }
+  ],
+  "nodes": [
+    {
+      "id": "cli", "type": "frontend", "label": "CLI call", "sublabel": "workspace | tab | reorder", "stage": 0, "row": 0, "tag": "argparse",
+      "sources": [ { "path": "src/herdr_next_to_current/cli.py", "line": 78, "end_line": 115, "label": "subcommands and options" } ]
+    },
+    {
+      "id": "herdr", "type": "external", "label": "Herdr socket", "sublabel": "0.9.3 or 0.9.5", "stage": 0, "row": 2, "tag": "protocol 22",
+      "sources": [
+        { "path": "src/herdr_next_to_current/client.py", "line": 9, "end_line": 9, "label": "SUPPORTED_VERSIONS" },
+        { "path": "src/herdr_next_to_current/client.py", "line": 67, "end_line": 75, "label": "ping validation" }
+      ]
+    },
+    {
+      "id": "capture", "type": "backend", "label": "Source capture", "sublabel": "flags > env > pane.current", "stage": 1, "row": 1, "tag": "must be live",
+      "sources": [
+        { "path": "src/herdr_next_to_current/cli.py", "line": 133, "end_line": 139, "label": "socket and source context" },
+        { "path": "src/herdr_next_to_current/placement.py", "line": 116, "end_line": 146, "label": "capture() for Spaces" },
+        { "path": "src/herdr_next_to_current/tabs.py", "line": 47, "end_line": 78, "label": "capture_tab() for tabs" }
+      ]
+    },
+    {
+      "id": "create", "type": "backend", "label": "Create", "sublabel": "workspace/tab.create", "stage": 2, "row": 0, "tag": "focus: false",
+      "sources": [
+        { "path": "src/herdr_next_to_current/placement.py", "line": 229, "end_line": 251, "label": "create_after() create call" },
+        { "path": "src/herdr_next_to_current/tabs.py", "line": 81, "end_line": 103, "label": "create_tab_after() create call" }
+      ]
+    },
+    {
+      "id": "picker", "type": "frontend", "label": "Reorder target", "sublabel": "popup or --before", "stage": 2, "row": 2, "tag": "reorder",
+      "sources": [
+        { "path": "src/herdr_next_to_current/cli.py", "line": 166, "end_line": 171, "label": "popup or direct move" },
+        { "path": "src/herdr_next_to_current/tui.py", "line": 74, "end_line": 79, "label": "Enter moves to the typed row" }
+      ]
+    },
+    {
+      "id": "place", "type": "backend", "label": "Move and verify", "sublabel": "move_block / tab.move", "stage": 3, "row": 1, "tag": "re-read order",
+      "sources": [
+        { "path": "src/herdr_next_to_current/placement.py", "line": 182, "end_line": 226, "label": "_move() with reconciliation" },
+        { "path": "src/herdr_next_to_current/placement.py", "line": 302, "end_line": 320, "label": "move_before()" },
+        { "path": "src/herdr_next_to_current/tabs.py", "line": 106, "end_line": 141, "label": "tab.move and adjacent tab check" }
+      ]
+    },
+    {
+      "id": "focus", "type": "backend", "label": "Focus new ID", "sublabel": "workspace/tab.focus", "stage": 4, "row": 0, "tag": "unless --no-focus",
+      "sources": [
+        { "path": "src/herdr_next_to_current/placement.py", "line": 269, "end_line": 293, "label": "focus new Space" },
+        { "path": "src/herdr_next_to_current/tabs.py", "line": 143, "end_line": 167, "label": "focus new tab" }
+      ]
+    },
+    {
+      "id": "outcome", "type": "frontend", "label": "Exit code", "sublabel": "0, 2, 3, 4 or --json", "stage": 4, "row": 1, "tag": "stdout",
+      "sources": [ { "path": "src/herdr_next_to_current/cli.py", "line": 172, "end_line": 203, "label": "outcome and exit code" } ]
+    },
+    {
+      "id": "log", "type": "database", "label": "failures.log", "sublabel": "64 KiB, 1 rotation", "stage": 4, "row": 2, "tag": "XDG_STATE_HOME",
+      "sources": [ { "path": "src/herdr_next_to_current/cli.py", "line": 18, "end_line": 35, "label": "failure_log()" } ]
+    }
+  ],
+  "flows": [
+    { "id": "args-in", "from": "cli", "to": "capture", "label": "args + env", "variant": "emphasis" },
+    { "id": "state-in", "from": "herdr", "to": "capture", "label": "ping + IDs" },
+    { "id": "source-create", "from": "capture", "to": "create", "label": "source ID", "variant": "emphasis" },
+    { "id": "source-reorder", "from": "capture", "to": "picker", "label": "source ID" },
+    { "id": "new-id", "from": "create", "to": "place", "label": "new ID", "variant": "emphasis" },
+    { "id": "target-id", "from": "picker", "to": "place", "label": "before ID" },
+    { "id": "placed-id", "from": "place", "to": "focus", "label": "placed ID", "variant": "emphasis" },
+    { "id": "stage-out", "from": "place", "to": "outcome", "label": "stage" },
+    { "id": "focus-out", "from": "focus", "to": "outcome", "label": "focused" },
+    { "id": "failure-out", "from": "outcome", "to": "log", "label": "code != 0" }
+  ]
+}

@@ -4,3 +4,6 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 dist/
+.archify/
+assets/readme/source/*.finalize*.json
+assets/readme/source/*.delivery.json

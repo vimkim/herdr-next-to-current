@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">herdr-next-to-current</title>
+  <desc id="desc">herdr-next-to-current is a Python CLI for the Herdr terminal multiplexer. It creates a Space directly below the invoking Space or a tab directly to the right of the invoking tab, and moves Spaces to a numbered position. Example: running herdr-next-to-current tab from tab B turns tabs A, B, C into A, B, NEW, C.</desc>
+  <rect x="1" y="1" width="1198" height="238" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="48" y="60" width="4" height="120" fill="#0f766e"/>
+  <text x="76" y="86" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18" fill="#64748b" letter-spacing="1">PYTHON CLI · HERDR</text>
+  <text x="74" y="140" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif" font-size="44" font-weight="700" fill="#0f172a">herdr-next-to-current</text>
+  <text x="76" y="178" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif" font-size="20" fill="#334155">Open a Space or tab right next to the current one.</text>
+  <rect x="660" y="32" width="508" height="176" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, monospace" font-size="18">
+    <text x="684" y="68" fill="#64748b">$ <tspan fill="#0f172a">herdr-next-to-current tab</tspan></text>
+    <text x="684" y="118" fill="#64748b">before</text>
+    <text x="684" y="174" fill="#64748b">after</text>
+    <rect x="788.5" y="96.5" width="71" height="31" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="824.0" y="118" text-anchor="middle" fill="#334155">A</text>
+    <rect x="870.5" y="96.5" width="71" height="31" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+    <text x="906.0" y="118" text-anchor="middle" fill="#0f172a" font-weight="700">B</text>
+    <rect x="952.5" y="96.5" width="71" height="31" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="988.0" y="118" text-anchor="middle" fill="#334155">C</text>
+    <rect x="788.5" y="152.5" width="71" height="31" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="824.0" y="174" text-anchor="middle" fill="#334155">A</text>
+    <rect x="870.5" y="152.5" width="71" height="31" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+    <text x="906.0" y="174" text-anchor="middle" fill="#0f172a" font-weight="700">B</text>
+    <rect x="952" y="152" width="72" height="32" rx="4" fill="#0f766e"/>
+    <text x="988.0" y="174" text-anchor="middle" fill="#ffffff" font-weight="700">NEW</text>
+    <rect x="1034.5" y="152.5" width="71" height="31" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="1070.0" y="174" text-anchor="middle" fill="#334155">C</text>
+  </g>
+</svg>
